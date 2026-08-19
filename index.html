@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sunny 教練｜陪你釐清困惑，找回自己的答案。提供教練式陪伴、情緒與選擇，以及 AI 與電腦應用協助。">
+  <title>Sunny 教練｜陪你釐清困惑，找回自己的答案</title>
+
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --surface: #fffdf9;
+      --primary: #6f6256;
+      --primary-dark: #4f453d;
+      --accent: #c89b72;
+      --accent-light: #ead8c5;
+      --text: #393532;
+      --muted: #756d66;
+      --border: rgba(111, 98, 86, 0.14);
+      --shadow: 0 18px 50px rgba(80, 65, 52, 0.09);
+      --radius: 24px;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        "PingFang TC",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(90%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    /* ===== Navigation ===== */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(248, 245, 240, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      width: min(90%, var(--max-width));
+      height: 72px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== Hero ===== */
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 0 90px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      opacity: 0.42;
+      right: -120px;
+      top: 120px;
+      filter: blur(4px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: #e8ded4;
+      opacity: 0.55;
+      left: -100px;
+      bottom: 30px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.7);
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .eyebrow::before {
+      content: "✦";
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      color: var(--primary-dark);
+      margin-bottom: 28px;
+    }
+
+    .hero-lead {
+      max-width: 650px;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .hero-quote {
+      padding-left: 20px;
+      border-left: 3px solid var(--accent);
+      margin-bottom: 38px;
+      color: var(--primary);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: var(--primary-dark);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(79, 69, 61, 0.18);
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: var(--accent);
+      box-shadow: 0 14px 30px rgba(200, 155, 114, 0.25);
+    }
+
+    /* ===== Common Section ===== */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      max-width: 680px;
+      color: var(--muted);
+    }
+
+    /* ===== About ===== */
+
+    .about {
+      background: var(--surface);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-card {
+      min-height: 350px;
+      border-radius: var(--radius);
+      background: linear-gradient(
+        145deg,
+        #e9d8c5,
+        #d5c0aa
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.55);
+    }
+
+    .about-mark {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-dark);
+      font-size: 2.4rem;
+      font-weight: 800;
+      box-shadow: 0 15px 40px rgba(80,65,52,0.1);
+    }
+
+    .about-text {
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .about-text strong {
+      color: var(--primary-dark);
+    }
+
+    /* ===== Services ===== */
+
+    .services-header {
+      margin-bottom: 50px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      box-shadow: 0 8px 30px rgba(80,65,52,0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background: var(--accent-light);
+      font-size: 1.5rem;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* ===== Philosophy ===== */
+
+    .philosophy {
+      background: #eee6dd;
+    }
+
+    .philosophy-inner {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .philosophy-mark {
+      font-size: 3rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .philosophy blockquote {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      line-height: 1.5;
+      color: var(--primary-dark);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .philosophy p {
+      margin-top: 24px;
+      color: var(--muted);
+    }
+
+    /* ===== Contact ===== */
+
+    .contact {
+      background: var(--primary-dark);
+      color: white;
+      text-align: center;
+    }
+
+    .contact .section-label {
+      color: var(--accent-light);
+    }
+
+    .contact .section-title {
+      color: white;
+    }
+
+    .contact-intro {
+      max-width: 600px;
+      margin: 0 auto 35px;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.06);
+      transition: all 0.25s ease;
+    }
+
+    .contact-link:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    /* ===== Footer ===== */
+
+    footer {
+      padding: 28px 0;
+      background: #403830;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* ===== Responsive ===== */
+
+    @media (max-width: 800px) {
+      .nav-inner {
+        height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 130px 0 80px;
+      }
+
+      .hero::before {
+        width: 280px;
+        height: 280px;
+        right: -140px;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-card {
+        min-height: 260px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        padding: 28px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: 88%;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-lead {
+        font-size: 1rem;
+      }
+
+      .hero-quote {
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .contact-links {
+        flex-direction: column;
+      }
+
+      .contact-link {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Sunny <span>教練</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#about">關於 Sunny</a></li>
+        <li><a href="#services">服務</a></li>
+        <li><a href="#philosophy">我的信念</a></li>
+        <li><a href="#contact">聯絡我</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="eyebrow">真誠・體貼・陪伴</div>
+
+        <h1>陪你釐清困惑，<br>找回自己的答案</h1>
+
+        <p class="hero-lead">
+          有些人生問題，不需要急著找到答案。
+          先讓自己穩定下來，再看清楚真正想要的是什麼。
+        </p>
+
+        <div class="hero-quote">
+          「我不急著告訴你答案，我更願意陪你找到自己的答案。」
+        </div>
+
+        <a href="#contact" class="btn">和 Sunny 聊聊 →</a>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+
+      <div class="about-grid">
+
+        <div class="about-card">
+          <div class="about-mark">S</div>
+        </div>
+
+        <div>
+          <div class="section-label">ABOUT SUNNY</div>
+
+          <h2 class="section-title">
+            我願意陪你，走過<br>那些還沒有答案的時刻。
+          </h2>
+
+          <p class="about-text">
+            <strong>我是 Sunny 教練。</strong><br><br>
+
+            曾經也在人生與工作的挫折中迷惘，
+            因為遇見一位好教練，讓我重新找到方向，
+            也走上教練學習之路。
+            <br><br>
+
+            現在，我願意用真誠、體貼與陪伴，
+            陪你先安定自己、釐清困惑，
+            找到屬於自己的答案。
+            <br><br>
+
+            當你需要時，我也願意陪你一起尋找適合的資源。
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+
+      <div class="services-header">
+        <div class="section-label">WHAT I DO</div>
+
+        <h2 class="section-title">陪你從困惑，走向清楚</h2>
+
+        <p class="section-intro">
+          不論是人生、工作，或是面對數位工具，
+          我相信真正有效的幫助，不只是給你一個答案，
+          而是讓你逐漸有能力找到自己的答案。
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card">
+          <div class="service-icon">🧭</div>
+
+          <h3>教練式陪伴</h3>
+
+          <p>
+            陪你看見自己的想法與需要，
+            不急著替你做決定，而是透過提問與對話，
+            找回自己的方向。
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🌿</div>
+
+          <h3>情緒與選擇</h3>
+
+          <p>
+            當情緒讓你無法思考、面對選擇而猶豫不決時，
+            陪你先穩定下來，再一步一步釐清真正想要的結果。
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">💡</div>
+
+          <h3>AI × 電腦應用</h3>
+
+          <p>
+            面對電腦、AI 或數位工具的問題，
+            陪你找到適合自己的方法，
+            讓科技真正成為生活與工作的助力。
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="philosophy" id="philosophy">
+    <div class="container">
+      <div class="philosophy-inner">
+
+        <div class="philosophy-mark">“</div>
+
+        <blockquote>
+          我不急著告訴你答案，<br>
+          我更願意陪你找到自己的答案。
+        </blockquote>
+
+        <p>
+          每個人的人生，都有屬於自己的答案。<br>
+          有時候，我們需要的不是另一個人告訴我們該怎麼做，
+          而是一個願意陪伴我們，把混亂慢慢整理清楚的人。
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+
+      <div class="section-label">LET'S CONNECT</div>
+
+      <h2 class="section-title">有些事情，可以先聊聊。</h2>
+
+      <p class="contact-intro">
+        如果你最近正面對一些困惑，
+        不需要準備好完整的答案。
+        找個時間，和 Sunny 聊聊。
+      </p>
+
+      <a
+        href="mailto:shunyi.lee@gmail.com"
+        class="btn"
+      >
+        和 Sunny 聊聊 →
+      </a>
+
+      <div class="contact-links">
+
+        <a
+          href="mailto:shunyi.lee@gmail.com"
+          class="contact-link"
+        >
+          ✉️ shunyi.lee@gmail.com
+        </a>
+
+        <a
+          href="https://line.me/ti/p/~sunny1962"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-link"
+        >
+          💬 LINE：sunny1962
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © 2026 Sunny 教練 · 陪你釐清困惑，找回自己的答案
+    </div>
+  </footer>
+
+</body>
+</html>
